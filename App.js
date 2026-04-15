@@ -14,8 +14,10 @@ import {
   TouchableWithoutFeedback,
   Modal,
   ScrollView,
+  useColorScheme,
 } from 'react-native';
 import { SafeAreaView, SafeAreaProvider } from 'react-native-safe-area-context';
+import Svg, { Path } from 'react-native-svg';
 
 // ─── Theme ────────────────────────────────────────────────────────────────────
 
@@ -214,10 +216,164 @@ function ThemeToggle() {
       ]}>
         <View style={styles.themeIconWrapper}>
           <Animated.Text style={[styles.themeIcon, { opacity: lightOpacity, position: 'absolute', color: colors.primary }]}>☾</Animated.Text>
-          <Animated.Text style={[styles.themeIcon, { opacity: darkOpacity,  position: 'absolute', color: colors.primary }]}>☼</Animated.Text>
+          <Animated.View style={{ opacity: darkOpacity, position: 'absolute' }}>
+            <Svg width={24} height={24} viewBox="0 0 50 50" fill={colors.primary}>
+              <Path d="M 24.90625 3.96875 C 24.863281 3.976563 24.820313 3.988281 24.78125 4 C 24.316406 4.105469 23.988281 4.523438 24 5 L 24 11 C 23.996094 11.359375 24.183594 11.695313 24.496094 11.878906 C 24.808594 12.058594 25.191406 12.058594 25.503906 11.878906 C 25.816406 11.695313 26.003906 11.359375 26 11 L 26 5 C 26.011719 4.710938 25.894531 4.433594 25.6875 4.238281 C 25.476563 4.039063 25.191406 3.941406 24.90625 3.96875 Z M 10.65625 9.84375 C 10.28125 9.910156 9.980469 10.183594 9.875 10.546875 C 9.769531 10.914063 9.878906 11.304688 10.15625 11.5625 L 14.40625 15.8125 C 14.648438 16.109375 15.035156 16.246094 15.410156 16.160156 C 15.78125 16.074219 16.074219 15.78125 16.160156 15.410156 C 16.246094 15.035156 16.109375 14.648438 15.8125 14.40625 L 11.5625 10.15625 C 11.355469 9.933594 11.054688 9.820313 10.75 9.84375 C 10.71875 9.84375 10.6875 9.84375 10.65625 9.84375 Z M 39.03125 9.84375 C 38.804688 9.875 38.59375 9.988281 38.4375 10.15625 L 34.1875 14.40625 C 33.890625 14.648438 33.753906 15.035156 33.839844 15.410156 C 33.925781 15.78125 34.21875 16.074219 34.589844 16.160156 C 34.964844 16.246094 35.351563 16.109375 35.59375 15.8125 L 39.84375 11.5625 C 40.15625 11.265625 40.246094 10.800781 40.0625 10.410156 C 39.875 10.015625 39.460938 9.789063 39.03125 9.84375 Z M 25 15 C 19.484375 15 15 19.484375 15 25 C 15 30.515625 19.484375 35 25 35 C 30.515625 35 35 30.515625 35 25 C 35 19.484375 30.515625 15 25 15 Z M 4.71875 24 C 4.167969 24.078125 3.78125 24.589844 3.859375 25.140625 C 3.9375 25.691406 4.449219 26.078125 5 26 L 11 26 C 11.359375 26.003906 11.695313 25.816406 11.878906 25.503906 C 12.058594 25.191406 12.058594 24.808594 11.878906 24.496094 C 11.695313 24.183594 11.359375 23.996094 11 24 L 5 24 C 4.96875 24 4.9375 24 4.90625 24 C 4.875 24 4.84375 24 4.8125 24 C 4.78125 24 4.75 24 4.71875 24 Z M 38.71875 24 C 38.167969 24.078125 37.78125 24.589844 37.859375 25.140625 C 37.9375 25.691406 38.449219 26.078125 39 26 L 45 26 C 45.359375 26.003906 45.695313 25.816406 45.878906 25.503906 C 46.058594 25.191406 46.058594 24.808594 45.878906 24.496094 C 45.695313 24.183594 45.359375 23.996094 45 24 L 39 24 C 38.96875 24 38.9375 24 38.90625 24 C 38.875 24 38.84375 24 38.8125 24 C 38.78125 24 38.75 24 38.71875 24 Z M 15 33.875 C 14.773438 33.90625 14.5625 34.019531 14.40625 34.1875 L 10.15625 38.4375 C 9.859375 38.679688 9.722656 39.066406 9.808594 39.441406 C 9.894531 39.8125 10.1875 40.105469 10.558594 40.191406 C 10.933594 40.277344 11.320313 40.140625 11.5625 39.84375 L 15.8125 35.59375 C 16.109375 35.308594 16.199219 34.867188 16.039063 34.488281 C 15.882813 34.109375 15.503906 33.867188 15.09375 33.875 C 15.0625 33.875 15.03125 33.875 15 33.875 Z M 34.6875 33.875 C 34.3125 33.941406 34.011719 34.214844 33.90625 34.578125 C 33.800781 34.945313 33.910156 35.335938 34.1875 35.59375 L 38.4375 39.84375 C 38.679688 40.140625 39.066406 40.277344 39.441406 40.191406 C 39.8125 40.105469 40.105469 39.8125 40.191406 39.441406 C 40.277344 39.066406 40.140625 38.679688 39.84375 38.4375 L 35.59375 34.1875 C 35.40625 33.988281 35.148438 33.878906 34.875 33.875 C 34.84375 33.875 34.8125 33.875 34.78125 33.875 C 34.75 33.875 34.71875 33.875 34.6875 33.875 Z M 24.90625 37.96875 C 24.863281 37.976563 24.820313 37.988281 24.78125 38 C 24.316406 38.105469 23.988281 38.523438 24 39 L 24 45 C 23.996094 45.359375 24.183594 45.695313 24.496094 45.878906 C 24.808594 46.058594 25.191406 46.058594 25.503906 45.878906 C 25.816406 45.695313 26.003906 45.359375 26 45 L 26 39 C 26.011719 38.710938 25.894531 38.433594 25.6875 38.238281 C 25.476563 38.039063 25.191406 37.941406 24.90625 37.96875 Z" />
+            </Svg>
+          </Animated.View>
         </View>
       </Animated.View>
     </Pressable>
+  );
+}
+
+// ─── Category Tabs ────────────────────────────────────────────────────────────
+
+function CategoryTabs({ categories, activeId, onSelect, onEditPress }) {
+  const { colors, isDark } = useTheme();
+  const layouts = useRef({});
+  const pillX   = useRef(new Animated.Value(0)).current;
+  const pillW   = useRef(new Animated.Value(0)).current;
+  const hasInit = useRef(false);
+
+  function movePill(id, animate) {
+    const l = layouts.current[id];
+    if (!l) return;
+    if (!animate || !hasInit.current) {
+      pillX.setValue(l.x);
+      pillW.setValue(l.width);
+      hasInit.current = true;
+      return;
+    }
+    Animated.parallel([
+      Animated.spring(pillX, { toValue: l.x,    friction: 8, tension: 500, useNativeDriver: false }),
+      Animated.spring(pillW, { toValue: l.width, friction: 8, tension: 500, useNativeDriver: false }),
+    ]).start();
+  }
+
+  useEffect(() => { movePill(activeId, true); }, [activeId]);
+
+  useEffect(() => {
+    hasInit.current = false;
+    layouts.current = {};
+  }, [categories.length]);
+
+  return (
+    <View style={styles.tabsRow}>
+      <View style={[styles.tabsContainer, { backgroundColor: isDark ? '#2C2C2E' : '#E5E5EA' }]}>
+        <Animated.View style={[
+          styles.tabPill,
+          {
+            backgroundColor: isDark ? '#48484A' : '#FFFFFF',
+            transform: [{ translateX: pillX }],
+            width: pillW,
+          },
+        ]} />
+        {categories.map((cat) => (
+          <Pressable
+            key={cat.id}
+            onPress={() => onSelect(cat.id)}
+            onLayout={(e) => {
+              layouts.current[cat.id] = e.nativeEvent.layout;
+              if (cat.id === activeId) movePill(activeId, false);
+            }}
+            style={styles.tabItem}
+          >
+            <Text style={[
+              styles.tabText,
+              { color: cat.id === activeId ? colors.primary : colors.secondary },
+              cat.id === activeId && { fontWeight: '600' },
+            ]}>
+              {cat.name}
+            </Text>
+          </Pressable>
+        ))}
+      </View>
+      <Pressable
+        onPress={onEditPress}
+        hitSlop={8}
+        style={[styles.tabEditBtn, { backgroundColor: colors.surface, borderColor: colors.border }]}
+      >
+        <Text style={{ fontSize: 18, color: colors.secondary }}>⋯</Text>
+      </Pressable>
+    </View>
+  );
+}
+
+// ─── Category Edit Modal ──────────────────────────────────────────────────────
+
+function CategoryEditModal({ visible, categories, onClose, onUpdate }) {
+  const { colors } = useTheme();
+  const [local, setLocal]     = useState(categories);
+  const [mounted, setMounted] = useState(false);
+  const slideY          = useRef(new Animated.Value(500)).current;
+  const backdropOpacity = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    if (visible) {
+      setLocal(categories);
+      setMounted(true);
+      Animated.parallel([
+        Animated.timing(slideY,          { toValue: 0,   duration: 300, useNativeDriver: true }),
+        Animated.timing(backdropOpacity, { toValue: 1,   duration: 200, useNativeDriver: true }),
+      ]).start();
+    } else if (mounted) {
+      Animated.parallel([
+        Animated.timing(slideY,          { toValue: 500, duration: 200, useNativeDriver: true }),
+        Animated.timing(backdropOpacity, { toValue: 0,   duration: 150, useNativeDriver: true }),
+      ]).start(() => setMounted(false));
+    }
+  }, [visible]);
+
+  function save() {
+    const valid = local.filter((c) => c.name.trim().length > 0);
+    onUpdate(valid.length ? valid : categories);
+    onClose();
+  }
+
+  if (!mounted) return null;
+
+  return (
+    <Modal transparent animationType="none" visible={mounted}>
+      <TouchableWithoutFeedback onPress={save}>
+        <Animated.View style={[StyleSheet.absoluteFill, styles.backdrop, { opacity: backdropOpacity }]} />
+      </TouchableWithoutFeedback>
+
+      <Animated.View style={[styles.sheet, { backgroundColor: colors.surface, transform: [{ translateY: slideY }] }]}>
+        <View style={[styles.sheetHandle, { backgroundColor: colors.border }]} />
+        <View style={styles.catSheetHeader}>
+          <Text style={[styles.sheetTitle, { color: colors.primary }]}>Categorie</Text>
+          <Pressable onPress={save} hitSlop={12}>
+            <Text style={[styles.catDoneText, { color: colors.accent }]}>Fine</Text>
+          </Pressable>
+        </View>
+
+        {local.map((cat) => (
+          <View key={cat.id} style={[styles.catRow, { borderBottomColor: colors.border }]}>
+            <TextInput
+              style={[styles.catInput, { color: colors.primary }]}
+              value={cat.name}
+              onChangeText={(v) => setLocal((prev) => prev.map((c) => (c.id === cat.id ? { ...c, name: v } : c)))}
+              maxLength={20}
+              selectTextOnFocus
+              placeholder="Nome categoria"
+              placeholderTextColor={colors.done}
+            />
+            {local.length > 1 && (
+              <Pressable onPress={() => setLocal((prev) => prev.filter((c) => c.id !== cat.id))} hitSlop={12}>
+                <Text style={[styles.catDeleteIcon, { color: colors.delete }]}>−</Text>
+              </Pressable>
+            )}
+          </View>
+        ))}
+
+        {local.length < 4 && (
+          <Pressable onPress={() => setLocal((prev) => [...prev, { id: String(Date.now()), name: '' }])} style={styles.catAddRow}>
+            <Text style={[styles.catAddText, { color: colors.accent }]}>+ Aggiungi categoria</Text>
+          </Pressable>
+        )}
+      </Animated.View>
+    </Modal>
   );
 }
 
@@ -567,17 +723,26 @@ function AddTaskBar({ onAdd }) {
 // ─── App ──────────────────────────────────────────────────────────────────────
 
 export default function App() {
-  const [isDark, setIsDark] = useState(false);
+  const systemScheme = useColorScheme();
+  const [isDark, setIsDark] = useState(systemScheme === 'dark');
   const colors = isDark ? DARK : LIGHT;
 
+  const [categories, setCategories] = useState([
+    { id: '1', name: 'Personale' },
+    { id: '2', name: 'Lavoro' },
+  ]);
+  const [activeCategory, setActiveCategory] = useState('1');
+  const [editCatsOpen, setEditCatsOpen] = useState(false);
+
   const [tasks, setTasks] = useState([
-    { id: 1, text: 'Review design tokens',      done: false, urgency: 'low',    dueDate: null },
-    { id: 2, text: 'Write animation tests',      done: false, urgency: 'medium', dueDate: new Date(Date.now() + 86400000).toISOString() },
-    { id: 3, text: 'Polish the onboarding flow', done: false, urgency: 'high',   dueDate: new Date().toISOString() },
+    { id: 1, text: 'Review design tokens',      done: false, urgency: 'low',    dueDate: null,                                                          category: '1' },
+    { id: 2, text: 'Write animation tests',      done: false, urgency: 'medium', dueDate: new Date(Date.now() + 86400000).toISOString(),                 category: '2' },
+    { id: 3, text: 'Polish the onboarding flow', done: false, urgency: 'high',   dueDate: new Date().toISOString(),                                      category: '1' },
   ]);
   const [sortMode, setSortMode] = useState('none');
 
-  const sortedTasks = sortTasks(tasks, sortMode);
+  const filteredTasks = tasks.filter((t) => t.category === activeCategory);
+  const sortedTasks   = sortTasks(filteredTasks, sortMode);
 
   function cycleSortMode() {
     const idx = SORT_MODES.findIndex((m) => m.key === sortMode);
@@ -585,8 +750,8 @@ export default function App() {
   }
 
   const addTask = useCallback((text, urgency, dueDate) => {
-    setTasks((prev) => [{ id: nextId++, text, done: false, urgency, dueDate }, ...prev]);
-  }, []);
+    setTasks((prev) => [{ id: nextId++, text, done: false, urgency, dueDate, category: activeCategory }, ...prev]);
+  }, [activeCategory]);
 
   const toggleTask = useCallback((id) => {
     setTasks((prev) => prev.map((t) => (t.id === id ? { ...t, done: !t.done } : t)));
@@ -595,6 +760,13 @@ export default function App() {
   const deleteTask = useCallback((id) => {
     setTasks((prev) => prev.filter((t) => t.id !== id));
   }, []);
+
+  function handleUpdateCategories(newCats) {
+    setCategories(newCats);
+    if (!newCats.find((c) => c.id === activeCategory)) {
+      setActiveCategory(newCats[0]?.id ?? newCats[0]?.id);
+    }
+  }
 
   return (
     <SafeAreaProvider>
@@ -606,11 +778,24 @@ export default function App() {
           <View style={styles.header}>
             <View style={styles.headerTop}>
               <Text style={[styles.title, { color: colors.primary }]}>Tasks</Text>
-              <Text style={[styles.subtitle, { color: colors.secondary }]}>{tasks.filter((t) => !t.done).length} rimanenti</Text>
+              <Text style={[styles.subtitle, { color: colors.secondary }]}>{filteredTasks.filter((t) => !t.done).length} rimanenti</Text>
               <ThemeToggle />
             </View>
+            <CategoryTabs
+              categories={categories}
+              activeId={activeCategory}
+              onSelect={setActiveCategory}
+              onEditPress={() => setEditCatsOpen(true)}
+            />
             <SortButton sortMode={sortMode} onCycle={cycleSortMode} />
           </View>
+
+          <CategoryEditModal
+            visible={editCatsOpen}
+            categories={categories}
+            onClose={() => setEditCatsOpen(false)}
+            onUpdate={handleUpdateCategories}
+          />
 
           <FlatList
             data={sortedTasks}
@@ -645,6 +830,28 @@ const styles = StyleSheet.create({
   headerTop: { flexDirection: 'row', alignItems: 'baseline', gap: 8 },
   title:     { fontSize: 34, fontWeight: '700', letterSpacing: -0.5 },
   subtitle:  { fontSize: 15, flex: 1 },
+
+  tabsRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  tabsContainer: {
+    flex: 1, flexDirection: 'row', borderRadius: 22, padding: 3,
+    position: 'relative', overflow: 'hidden',
+  },
+  tabPill: {
+    position: 'absolute', top: 3, bottom: 3, borderRadius: 19,
+    shadowColor: '#000', shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.10, shadowRadius: 3, elevation: 2,
+  },
+  tabItem: { flex: 1, paddingVertical: 8, alignItems: 'center', justifyContent: 'center', zIndex: 1 },
+  tabText:  { fontSize: 13, letterSpacing: -0.1 },
+  tabEditBtn: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
+
+  catSheetHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingBottom: 8 },
+  catDoneText:    { fontSize: 16, fontWeight: '600' },
+  catRow:         { flexDirection: 'row', alignItems: 'center', marginHorizontal: 20, borderBottomWidth: StyleSheet.hairlineWidth, paddingVertical: 4 },
+  catInput:       { flex: 1, fontSize: 16, paddingVertical: 13 },
+  catDeleteIcon:  { fontSize: 26, fontWeight: '300', paddingHorizontal: 8, lineHeight: 30 },
+  catAddRow:      { marginHorizontal: 20, paddingVertical: 16 },
+  catAddText:     { fontSize: 15, fontWeight: '500' },
 
   themeToggle: {
     width: 34, height: 34, borderRadius: 17,
